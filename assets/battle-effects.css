@@ -1,0 +1,210 @@
+.battle-effect {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  pointer-events: none;
+  contain: layout paint;
+  isolation: isolate;
+}
+
+.battle-effect::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 53%, #090f1bc4 4%, #0b15239c 60%, #0b152331 100%);
+  opacity: .9;
+}
+
+.battle-effect-canvas {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.battle-effect-card {
+  position: relative;
+  z-index: 2;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  grid-template-columns: clamp(136px, 37%, 265px) minmax(0, 1fr);
+  column-gap: 0;
+  width: min(730px, calc(100% - 20px));
+  min-height: 200px;
+  max-width: 93%;
+  padding: 0 29px 0 0;
+  overflow: hidden;
+  color: #fff3dd;
+  background:
+    radial-gradient(ellipse at 105% 17%, color-mix(in srgb, var(--effect-accent) 32%, transparent), transparent 68%),
+    linear-gradient(112deg, #192a36 9%, #121d28 48%, #16232e 85%, #1019248c);
+  clip-path: polygon(22px 0, 100% 0, calc(100% - 22px) 100%, 0 100%);
+}
+
+.battle-effect-portrait {
+  position: relative;
+  align-self: stretch;
+  min-height: 200px;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 43% 34%, color-mix(in srgb, var(--effect-accent) 38%, #19202a), #161e2b 70%);
+  overflow: hidden;
+  mask-image: linear-gradient(to right, #000 70%, transparent 100%);
+}
+
+.battle-effect-portrait img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+  filter: saturate(.88) contrast(1.07);
+}
+
+.battle-effect-portrait img[hidden] {display: none}
+
+.battle-effect-portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, transparent 55%, #14232b3d), linear-gradient(to top, #111b2c85, transparent 45%);
+}
+
+.battle-effect-sign {
+  position: absolute;
+  top: 50%;
+  right: -6px;
+  z-index: -1;
+  width: clamp(150px, 32%, 220px);
+  transform: translate(3%, -50%) rotate(-9deg);
+  color: var(--effect-accent);
+  opacity: .23;
+}
+
+.battle-effect-sign svg {display: block;width: 100%;height: auto}
+
+.battle-effect-portrait .battle-effect-sign {
+  position: relative;
+  top: auto;
+  right: auto;
+  width: 64px;
+  opacity: .8;
+  transform: none;
+}
+
+.battle-effect-copy {
+  position: relative;
+  margin-left: -9px;
+  padding-block: 9px;
+  text-shadow: 0 2px 4px #0c141c, 0 0 15px #0c141c;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.battle-effect-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  font-weight: 750;
+  color: var(--effect-accent);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.battle-effect-name::before {
+  content: "";
+  flex: 0 0 6px;
+  height: 6px;
+  border: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.battle-effect-title {
+  display: block;
+  font: normal clamp(1.35rem, 3.85vw, 2.9rem)/1.02 var(--serif, Georgia, serif);
+  margin: 5px 0;
+}
+
+.battle-effect-subtitle {
+  font-size: clamp(.66rem, 1.5vw, .89rem);
+  color: #e7d8bf;
+}
+
+.battle-effect-mark {
+  position: absolute;
+  z-index: 1;
+  top: var(--effect-y);
+  left: var(--effect-x);
+  width: var(--effect-w);
+  height: var(--effect-h);
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--effect-accent) 13%, transparent);
+}
+
+.battle-effect-mark[data-target] {
+  background: color-mix(in srgb, var(--effect-accent) 22%, transparent);
+}
+
+.battle-effect[data-still]::before {opacity: .4}
+
+.battle-feedback {
+  position: absolute;
+  z-index: 4;
+  top: 6px;
+  right: 6px;
+  max-width: calc(100% - 12px);
+  padding: 3px 9px;
+  pointer-events: none;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  background: #14212bec;
+  color: #f0e3bf;
+  font: 700 clamp(.72rem, 2.1vw, .91rem)/1.2 var(--sans, system-ui, sans-serif);
+  text-align: center;
+  overflow-wrap: anywhere;
+  box-shadow: 0 2px 10px #040a13b5;
+  animation: battle-feedback-rise .86s ease-out both;
+}
+
+.battle-feedback[data-type="damage"] {color: #ffc5b1;background: #431f27f4}
+.battle-feedback[data-type="defend"] {color: #c5e9ff;background: #19324af2}
+.battle-feedback[data-type="heal"] {color: #c5f4bd;background: #203e34f2}
+
+@keyframes battle-feedback-rise {
+  0% {opacity: 0;transform: translateY(8px) scale(.85)}
+  18% {opacity: 1;transform: translateY(0) scale(1)}
+  75% {opacity: 1;transform: translateY(-4px) scale(1)}
+  100% {opacity: 0;transform: translateY(-9px) scale(1)}
+}
+
+@media (max-width: 580px) {
+  .battle-effect-card {
+    grid-template-columns: clamp(85px, 34%, 136px) minmax(0, 1fr);
+    min-height: 118px;
+    width: calc(100% - 19px);
+    padding: 0 15px 0 0;
+    clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+  }
+  .battle-effect-portrait {min-height: 118px}
+  .battle-effect-copy {margin-left: -4px}
+  .battle-effect-name {font-size: 8px;letter-spacing: .07em}
+  .battle-effect-name::before {flex-basis: 5px;height: 5px}
+  .battle-effect-title {font-size: clamp(1.12rem, 4.6vw, 1.6rem)}
+  .battle-effect-sign {opacity: .16}
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .battle-feedback {animation: none}
+}

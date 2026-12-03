@@ -1,0 +1,23 @@
+# Collections
+
+- [crossing](https://commons.wikimedia.org/wiki/File:Washington_Crossing_the_Delaware_by_Emanuel_Leutze,_MMA-NYC,_1851.jpg) (public domain pd).
+- [declaration](https://commons.wikimedia.org/wiki/File:Declaration_of_Independence_(1819),_by_John_Trumbull.jpg) (public domain pd).
+- [jefferson](https://commons.wikimedia.org/wiki/File:Thomas_Jefferson_by_Rembrandt_Peale,_1800.jpg) (public domain pd).
+- [hamilton](https://commons.wikimedia.org/wiki/File:Alexander_Hamilton_portrait_by_John_Trumbull_1806.jpg) (public domain pd).
+- [duel](https://commons.wikimedia.org/wiki/File:Hamilton-burr-duel.jpg) (public domain pd).
+- [paine](https://commons.wikimedia.org/wiki/File:Portrait_of_Thomas_Paine.jpg).
+- [ride](https://commons.wikimedia.org/wiki/File:Paul_Revere's_ride.jpg).
+- [yorktown](https://www.aoc.gov/explore-capitol-campus/art/surrender-lord-cornwallis).
+- [saratoga](https://www.aoc.gov/explore-capitol-campus/art/surrender-general-burgoyne).
+- [lafayette](https://www.battlefields.org/learn/biographies/marquis-de-lafayette).
+- [george](https://www.battlefields.org/learn/biographies/king-george-iii).
+- [arnold](https://www.battlefields.org/learn/biographies/benedict-arnold).
+- [sense](https://www.loc.gov/pictures/item/2006681076/).
+- [speech](https://www.loc.gov/pictures/item/2001700209/).
+- [treaty](https://www.archives.gov/milestone-documents/treaty-of-alliance-with-france).
+- [louis](https://www.chateauversailles.fr/ressources-pedagogiques/rois-reines-versailles/louis-xvi/louis-xvi-roi-france-navarre).
+- [revere](https://collections.mfa.org/objects/32401).
+- [trenton](https://commons.wikimedia.org/wiki/File:The_Capture_of_the_Hessians_at_Trenton_December_26_1776.jpeg).
+- [henry](https://www.loc.gov/resource/det.4a26383/).
+- [petition](https://visit.archives.gov/whats-on/explore-exhibits/olive-branch-petition).
+- [electricity](https://www.philamuseum.org/objects/57044).

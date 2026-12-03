@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#17282e">
+<title>Liberty & Loyalties · V1.2</title>
+<!-- Offline card game with local artwork and English and Simplified Chinese interfaces. -->
+<style>
+:root{--ink:#192e35;--ink2:#243c43;--ink3:#314b50;--cream:#f7efd9;--paper:#e9dcc0;--gold:#c7a56a;--muted:#a6b4b0;--blue:#709fba;--red:#cf8077;--green:#91ba9e;--line:rgba(199,165,106,.29);--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--cream);font-family:var(--sans);font-size:14px;background:radial-gradient(ellipse at 50% 0%,#345057 0%,#192e35 48%,#142429 100%);min-height:100vh}button,select{font:inherit}button{cursor:pointer;color:inherit}button:disabled{cursor:not-allowed;opacity:.38}button:focus-visible,select:focus-visible{outline:3px solid #e4c78e;outline-offset:3px}button:not(:disabled):hover{filter:brightness(1.12)}button:not(:disabled):active{transform:translateY(1px)}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif)}.eyebrow{font-size:10px;font-weight:750;letter-spacing:.19em;text-transform:uppercase;color:var(--gold)}.sub{color:var(--muted);font-size:12px;line-height:1.65}.small{font-size:11px}.gold{color:var(--gold)}.muted{color:var(--muted)}.btn{border:1px solid var(--line);background:#263f46;padding:10px 14px;border-radius:5px;font-size:12px;font-weight:650;transition:background .15s,transform .15s}.primary{color:#182b31;background:#e5c68c;border-color:#e5c68c}.ghost{background:transparent}.danger{color:#f6c2b8;border-color:#92554f}.pill{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:99px;padding:4px 9px;font-size:10px;letter-spacing:.04em;color:#dbcfaf}.hidden{display:none!important}.topbar{max-width:1560px;margin:auto;display:flex;align-items:center;gap:15px;justify-content:space-between;padding:15px 26px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:11px}.brand-mark{height:39px;width:39px;border:1px solid var(--gold);display:grid;place-items:center;border-radius:50%;font-size:21px;color:var(--gold)}.brand-name{font-family:var(--serif);font-weight:bold;font-size:19px;white-space:nowrap}.topnav{display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.topnav .btn{padding:8px 11px}.speed-control{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted)}select{background:#20383e;border:1px solid var(--line);color:var(--cream);padding:7px;border-radius:4px}.wrap{max-width:1370px;margin:auto;padding:24px 28px 36px}.intro{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:24px;padding:22px 0 26px}.intro h1{font-size:clamp(38px,5.7vw,78px);line-height:.99;font-weight:normal;letter-spacing:-.045em;margin:8px 0 13px}.intro h1 em{color:var(--gold);font-weight:normal}.intro .lead{max-width:540px;color:#d9dfd8;font-size:14px;line-height:1.75;margin:0 0 15px}.intro-meta{display:flex;flex-wrap:wrap;gap:6px}.hero-art{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:6px;min-height:195px;height:240px;background:#1c343c}.hero-art svg{width:100%;height:100%;display:block}.hero-art .stamp{position:absolute;bottom:12px;left:14px;background:#182f36db;padding:6px 9px;border-left:2px solid var(--gold);font-size:10px;letter-spacing:.13em}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:4px 0 13px}.section-head h2{font-size:27px;font-weight:normal;margin-top:5px}.roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(177px,1fr));gap:10px}.character{position:relative;display:flex;flex-direction:column;text-align:left;padding:0;border:1px solid #74694d;background:#263e44;border-radius:7px;overflow:hidden;min-width:0;transition:transform .18s,border .18s}.character.selected{border:2px solid #f0cc83;box-shadow:0 0 0 2px #b8914f33}.character.selected .check{display:block}.check{display:none;position:absolute;top:7px;right:7px;z-index:1;color:#1e3338;background:#e5c68c;border-radius:50%;width:21px;height:21px;text-align:center;line-height:21px;font-weight:bold}.char-art{height:90px;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,var(--seal-glow),var(--seal-bg));position:relative;overflow:hidden}.char-art:after{content:"";position:absolute;inset:5px;border:1px solid #e4ca9440;border-radius:3px;pointer-events:none}.char-art .number{position:absolute;top:8px;left:9px;font-family:var(--serif);font-size:10px;color:#eadbc7}.char-art .seal{width:75px;height:75px}.char-text{padding:10px 11px 12px;display:grid;gap:4px;flex:1}.char-text strong{font-family:var(--serif);font-size:17px;line-height:1.15;font-weight:normal}.char-text .skill-label{color:#dec396;font-size:11px;line-height:1.2}.char-text .cn{font-size:11px;color:#a9b5b2}.char-text .role{margin-top:4px;color:#a4b2b0;font-size:9px;letter-spacing:.12em;text-transform:uppercase}.selection-bar{position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding:13px 16px;border:1px solid var(--line);border-radius:6px;background:#20383ef5;backdrop-filter:blur(8px);box-shadow:0 -8px 25px #0a171b33;z-index:3}.selection-bar h3{font-size:20px;font-weight:normal}.selection-bar .btn{min-width:135px}.footer{max-width:1370px;margin:auto;padding:13px 28px 25px;color:#99aba9;font-size:10px;line-height:1.5;display:flex;justify-content:space-between;gap:12px;border-top:1px solid #c7a56a26}.match-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.match-head h2{font-size:24px;font-weight:normal}.round-info{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.battle-layout{display:grid;grid-template-columns:minmax(0,1fr) 275px;gap:13px}.tabletop{border:1px solid var(--line);border-radius:10px;padding:13px;background:radial-gradient(ellipse at center,#3d5a50,#263e40 68%,#203539);position:relative;overflow:hidden}.tabletop:before{content:"";position:absolute;inset:5px;border:1px solid #d1ba7f23;border-radius:7px;pointer-events:none}.team-line{display:flex;align-items:center;gap:8px;margin:0 0 7px;letter-spacing:.13em;font-size:10px;font-weight:700;text-transform:uppercase;color:var(--red)}.team-line:after{content:"";height:1px;background:#c7a56a36;flex:1}.team-line.blue{color:#a9d1e8;margin-top:7px}.seats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.seat{position:relative;display:flex;gap:11px;align-items:center;background:#1c3037d9;border:1px solid #cf807755;border-radius:7px;padding:9px;min-width:0;min-height:116px}.seat.team0{border-color:#709fba77}.seat.active{border-color:#edcb85;box-shadow:inset 0 0 0 1px #edcb8570,0 0 15px #edcb8520}.seat.dead{opacity:.44;filter:grayscale(.9)}.seat-art{flex:0 0 69px;height:92px;display:grid;place-items:center;border:1px solid #d0ae724a;border-radius:4px;background:radial-gradient(ellipse,var(--seal-glow),var(--seal-bg))}.seat-art svg{width:63px;height:70px}.seat-detail{min-width:0;flex:1}.seat-name{font-family:var(--serif);font-size:clamp(15px,1.7vw,21px);line-height:1.12;margin:3px 0 4px;overflow-wrap:anywhere}.seat .seat-skill{background:none;border:0;padding:0;display:block;text-align:left;color:#d8c291;font-size:10px;text-decoration:underline;text-underline-offset:2px;margin-top:4px}.seat-info{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:10px;color:#b8c6c0}.hearts{font-size:16px;letter-spacing:.05em;color:#e39383}.hearts .empty{color:#677d7b}.seat-tag{font-size:9px;font-weight:750;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.seat.active .seat-tag{color:var(--gold)}.seat-status{font-size:9px;color:#c0a46f}.center-table{display:flex;align-items:center;justify-content:center;gap:17px;padding:16px 4px 13px;min-height:120px}.pile{width:60px;height:78px;border:1px solid #c4a467;border-radius:5px;background:repeating-linear-gradient(45deg,#243a44,#243a44 5px,#29424b 5px,#29424b 10px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;box-shadow:3px 3px 0 #16292e,4px 4px 0 #bda66c55}.pile b{font-family:var(--serif);font-size:24px;color:#e2c184}.pile span{font-size:9px;text-transform:uppercase;letter-spacing:.1em}.pile.discard{background:#192e354d;border-style:dashed;box-shadow:none}.table-status{text-align:center;max-width:220px;min-width:110px;flex:0 1 220px}.table-status h3{font-size:19px;font-weight:normal;line-height:1.16;margin:4px 0 7px}.table-status .eyebrow{font-size:9px}.side{background:#192e35;border:1px solid var(--line);border-radius:8px;min-width:0;display:flex;flex-direction:column;min-height:360px;max-height:490px}.side-header{padding:13px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:6px}.side h3{font-size:18px;font-weight:normal}.log{flex:1;overflow:auto;padding:0 13px;min-height:150px;scrollbar-color:#5f756e #20373d}.log-entry{padding:10px 0;border-bottom:1px solid #c7a56a22;font-size:11px;line-height:1.5;color:#c4d0c9}.log-entry:first-child{color:#faf0d9}.log-entry .time{display:block;font-size:9px;color:#95aaa4;letter-spacing:.08em;margin-bottom:3px}.log-entry.skill{color:#e5c68c}.log-entry.damage{color:#f0b0a4}.log-entry.heal{color:#b3d6bb}.culture-note{padding:13px;border-top:1px solid var(--line);background:#20383e;font-size:11px;color:#e7dabc;line-height:1.5;min-height:75px}.culture-note p{margin-top:4px}.hand-panel{border:1px solid var(--line);border-radius:8px;background:#182e34;margin-top:13px;padding:13px 14px 15px;min-height:165px}.hand-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}.hand-head h3{font-size:21px;font-weight:normal}.hand-tools{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.skillbtn{border-color:#b39a65;color:#f0d49d;background:#32464a;max-width:260px}.hand{display:flex;align-items:stretch;gap:8px;overflow-x:auto;padding:3px 2px 10px;min-height:126px;scrollbar-color:#667f7a #1f393f}.action-card{width:120px;flex:0 0 120px;min-height:138px;text-align:left;padding:0;border:1px solid #baa373;border-radius:6px;background:#eee2c7;color:#293c3d;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 3px 8px #0d191c66;position:relative;transition:transform .16s}.action-card:not(:disabled):hover{transform:translateY(-3px)}.action-card:disabled{opacity:.55;filter:saturate(.5)}.action-card .card-top{height:48px;background:var(--card-color);display:flex;align-items:center;justify-content:center;color:#f3e6ca;position:relative;border-bottom:1px solid #c3a36c}.card-top svg{height:36px;width:36px}.card-top small{position:absolute;top:5px;left:6px;letter-spacing:.09em;font-size:8px;text-transform:uppercase}.card-copy{padding:7px 8px 9px;display:flex;flex-direction:column;gap:4px;flex:1}.card-copy strong{font-family:var(--serif);font-size:13px;line-height:1.1}.card-copy .cn{color:#6b685d;font-size:10px}.card-copy .effect{font-size:10px;line-height:1.35;color:#354447}.empty-hand{padding:25px;color:var(--muted);font-size:13px}.result{border:1px solid var(--gold);background:linear-gradient(100deg,#344c46,#23383f);border-radius:8px;padding:18px;margin-bottom:13px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}.result h2{font-size:32px;font-weight:normal;margin:3px 0 5px}.result .actions{display:flex;gap:7px;flex-wrap:wrap}.overlay{position:fixed;inset:0;background:#07161bc9;backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}.overlay.choice{z-index:30}.dialog{width:min(700px,100%);max-height:90vh;overflow:auto;background:#233c42;border:1px solid #a99164;box-shadow:0 18px 90px #071318aa;border-radius:9px;padding:20px}.dialog.wide{width:min(1030px,100%)}.dialog h2{font-size:28px;font-weight:normal;line-height:1.13;margin:6px 0 8px}.dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:15px}.dialog h3{font-size:19px;font-weight:normal;margin:14px 0 5px}.dialog p{line-height:1.65}.dialog .btn{white-space:normal}.options{display:grid;gap:8px;margin-top:15px}.option{display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:left;padding:12px 14px;background:#2d484f;border:1px solid var(--line);border-radius:5px}.option strong{display:block;font-size:14px}.option small{display:block;color:#b6c4c0;font-size:11px;margin-top:3px}.option .arrow{font-size:17px;color:var(--gold)}.archive-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.archive-entry{padding:12px;border:1px solid var(--line);border-radius:6px;background:#1b3339}.archive-heading{display:flex;align-items:center;gap:10px;margin-bottom:10px}.archive-heading .mini{width:56px;height:66px;flex:none;display:grid;place-items:center;border-radius:4px;background:radial-gradient(ellipse,var(--seal-glow),var(--seal-bg));border:1px solid var(--line)}.mini svg{width:50px;height:50px}.archive-heading h3{margin:0;font-size:18px}.archive-entry p{font-size:12px;line-height:1.6;margin-top:5px}.archive-entry .fact{color:#b9c5bd}.archive-entry .zh{color:#b9c5bd;font-size:11px}.rule-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0}.rule-tile{background:#1b3339;padding:11px;border:1px solid var(--line);border-radius:5px;font-size:12px;line-height:1.6}.rule-tile b{display:block;color:#e3c68e;margin-bottom:4px}.rule-tile small{color:var(--muted)}.notice{font-size:11px;color:#abbab2;line-height:1.6;border-left:2px solid var(--gold);padding:8px 10px;margin-top:10px;background:#1b333966}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);padding:10px 16px;border:1px solid var(--gold);border-radius:5px;background:#273e43;z-index:50;color:#f0dfbd;font-size:12px;box-shadow:0 6px 20px #0004}.pulse{animation:pulse .7s ease}@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}@media(max-width:900px){.battle-layout{grid-template-columns:1fr}.side{max-height:205px;min-height:160px}.log{min-height:70px}.side-header{padding:8px 12px}.culture-note{min-height:0;padding:8px 12px}.hero-art{height:210px}.roster{grid-template-columns:repeat(auto-fill,minmax(151px,1fr))}.wrap{padding:18px 18px 25px}.topbar{padding:12px 18px}.brand-name{font-size:17px}.seat-name{font-size:18px}}@media(max-width:580px){.topbar{padding:10px 12px;gap:5px;align-items:flex-start;flex-wrap:wrap}.brand-mark{width:32px;height:32px;font-size:16px}.brand-name{font-size:17px}.topnav{justify-content:flex-start;gap:4px}.topnav .btn{padding:7px 8px;font-size:11px}.speed-control{font-size:10px}.wrap{padding:14px 11px 25px}.intro{grid-template-columns:1fr;gap:14px;padding:10px 0 20px}.intro h1{font-size:50px}.intro .lead{font-size:13px}.hero-art{height:147px;min-height:0}.roster{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.char-art{height:75px}.char-art .seal{height:65px}.char-text strong{font-size:16px}.selection-bar{padding:10px;gap:7px}.selection-bar h3{font-size:17px}.selection-bar .btn{min-width:auto}.selection-bar .sub{display:none}.tabletop{padding:10px}.seats{gap:6px}.seat{gap:6px;padding:7px;min-height:104px;align-items:flex-start}.seat-art{height:61px;flex-basis:43px}.seat-art svg{width:39px;height:46px}.seat-name{font-size:14px}.seat-info{font-size:9px;gap:4px}.hearts{font-size:13px}.seat-tag{font-size:8px}.seat .seat-skill{font-size:9px}.center-table{padding:10px 0;min-height:100px;gap:8px}.pile{width:47px;height:64px}.pile b{font-size:21px}.table-status h3{font-size:17px}.match-head h2{font-size:21px}.round-info{gap:4px}.hand-panel{padding:10px}.hand-head h3{font-size:18px}.hand-tools .btn{font-size:11px;padding:8px 9px}.action-card{width:106px;flex-basis:106px;min-height:126px}.card-copy{padding:6px}.dialog{padding:15px;max-height:86vh}.dialog h2{font-size:24px}.archive-grid,.rule-grid{grid-template-columns:1fr}.footer{padding:12px;flex-direction:column}.result{padding:13px}.result h2{font-size:26px}}
+@media(max-width:900px){.wrap:has(.battle-layout){display:flex;flex-direction:column;gap:12px}.battle-layout{display:contents}.result{order:0;margin:0}.match-head{order:1;margin:0}.tabletop{order:2}.hand-panel{order:3;margin:0}.side{order:4}}
+/* One portrait per character, cropped independently for each surface. */
+.portrait-image{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.char-art{height:auto;aspect-ratio:5/4}
+.seat-art,.archive-heading .mini{overflow:hidden}
+.archive-heading .mini{width:72px;height:85px}
+.archive-grid:has(> :only-child) .mini{width:108px;height:124px}
+.audio-toggle{white-space:nowrap}
+.language-toggle{border-color:#c7a56a6b;color:#edcf97;white-space:nowrap}
+.dialog-actions{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex:none}
+.dialog-actions .btn{padding:7px 9px;white-space:nowrap}
+.choice-heading{display:flex;align-items:center;justify-content:space-between;gap:6px}
+:lang(zh-Hans) .intro h1{letter-spacing:.04em}
+:lang(zh-Hans) .char-text,:lang(zh-Hans) .card-copy{line-height:1.5}
+</style>
+<link rel="stylesheet" href="assets/battle-effects.css?v=3">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brand-mark" aria-hidden="true">✦</div><div><div class="brand-name" id="brandName">Liberty &amp; Loyalties</div><div class="eyebrow" id="brandDescription" style="font-size:8px">An American Revolution card game</div></div></div>
+  <nav class="topnav" id="mainNavigation" aria-label="Main navigation">
+    <button class="btn ghost" id="homeBtn">New game</button>
+    <button class="btn ghost" id="archiveBtn">Character archive</button>
+    <button class="btn ghost" id="rulesBtn">How to play</button>
+    <label class="speed-control"><span id="speedLabel">AI speed</span><select id="speed"><option value="650">Normal</option><option value="1300">Slow</option><option value="80">Fast</option></select></label>
+    <button class="btn ghost audio-toggle" id="soundToggle" type="button" aria-pressed="true">Sound on</button>
+    <button class="btn ghost audio-toggle" id="musicToggle" type="button" aria-pressed="true">Music on</button>
+    <button class="btn ghost language-toggle" id="languageToggle" type="button">简体中文</button>
+  </nav>
+</header>
+<main class="wrap" id="main"></main>
+<footer class="footer"><span id="footerTitle">LIBERTY &amp; LOYALTIES · V1.2</span><span id="footerDescription">Historical inspiration · Fictional game mechanics · Offline single-player</span></footer>
+<div id="infoOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Information"><div class="dialog wide" id="infoBody"></div></div>
+<div id="choiceOverlay" class="overlay choice hidden" role="dialog" aria-modal="true" aria-label="Choose an action"><div class="dialog" id="choiceBody"></div></div>
+<div id="toast" class="toast hidden" role="status"></div>
+<script src="assets/battle-audio.js"></script>
+<script src="assets/game-music.js?v=2"></script>
+<script src="assets/battle-effects.js?v=3"></script>
+<script>
+'use strict';
+// --- Historical content and symbolic illustrations ---
+const CHARS=[
+{id:'washington',name:'George Washington',short:'Washington',cn:'乔治·华盛顿',skill:'Crossing the Delaware',scn:'横渡特拉华河',role:'Offense',faction:'Patriots',year:'1776',icon:'river',effect:'Once per game, play an Attack that requires two Defense cards to block.',zh:'每局一次，发动一次需要两张防御牌才能抵消的攻击。',lore:'On Christmas night in 1776, Washington led troops across the icy Delaware River. The crossing became a celebrated symbol of determination.',lc:'1776年圣诞夜，华盛顿率军横渡特拉华河。这段历史也因著名油画而广为人知。',phrase:'We must seize this opportunity.',word:'Determination · 决心'},
+{id:'franklin',name:'Benjamin Franklin',short:'Franklin',cn:'本杰明·富兰克林',skill:'Kite and Key',scn:'风筝引雷',role:'Counterattack',faction:'Patriots',year:'1752',icon:'kite',effect:'Once per game, after surviving damage from an Attack, deal 1 damage to the attacker.',zh:'每局一次，受到攻击伤害后若仍存活，可使攻击者失去1点体力。',lore:'Franklin’s famous kite-and-key experiment investigated the electrical nature of lightning. It predates the war; the game turns that story into a counterattack.',lc:'1752年的风筝电学实验探究雷电的电学性质；本技能是游戏化改编，并非实验操作指南。',phrase:'Every challenge is a chance to learn.',word:'Ingenuity · 创造力'},
+{id:'jefferson',name:'Thomas Jefferson',short:'Jefferson',cn:'托马斯·杰斐逊',skill:'All Men Are Created Equal',scn:'人人生而平等',role:'Support',faction:'Patriots',year:'1776',icon:'quill',effect:'Once per game, choose a living player with the fewest cards. They draw two cards.',zh:'每局一次，选择手牌最少的存活玩家，使其摸两张牌；并列任选。',lore:'Jefferson drafted the Declaration of Independence. Its equality ideal coexisted with slavery and exclusions, a contradiction worth discussing.',lc:'杰斐逊是《独立宣言》的主要起草者。平等理想与当时仍存在的奴隶制和排斥并存，值得讨论。',phrase:'Everyone deserves to be heard.',word:'Equality · 平等'},
+{id:'hamilton',name:'Alexander Hamilton',short:'Hamilton',cn:'亚历山大·汉密尔顿',skill:'The Final Duel',scn:'最后的决斗',role:'Duel',faction:'Patriots',year:'1804',icon:'duel',effect:'Once per game, discard an Attack. An opponent must discard an Attack or lose 1 HP. This is not a normal Attack.',zh:'每局一次，弃一张进攻牌；敌人弃一张进攻牌，否则失去1点体力。不是普通攻击。',lore:'In 1804, Hamilton and Aaron Burr fought a duel that ended Hamilton’s life. It is also a prominent episode in American popular culture.',lc:'1804年，汉密尔顿与阿伦·伯尔决斗，汉密尔顿随后去世。该故事也因音乐剧等作品传播。',phrase:'I stand by my decision.',word:'Honor · 荣誉'},
+{id:'paine',name:'Thomas Paine',short:'Paine',cn:'托马斯·潘恩',skill:'Common Sense',scn:'常识',role:'Draw',faction:'Patriots',year:'1776',icon:'book',effect:'Once per game, draw two cards.',zh:'每局一次，额外摸两张牌。',lore:'Paine’s pamphlet Common Sense made a case for American independence in accessible language.',lc:'1776年，潘恩发表《常识》，以易懂的语言论述殖民地独立的主张。',phrase:'Let us consider the argument.',word:'Persuasion · 说服'},
+{id:'henry',name:'Patrick Henry',short:'Henry',cn:'帕特里克·亨利',skill:'Liberty or Death',scn:'不自由，毋宁死',role:'Burst damage',faction:'Patriots',year:'1775',icon:'flame',effect:'Once per game, if you have more than 1 HP, lose 1 HP and play an Attack that deals 2 damage instead of 1.',zh:'每局一次，体力大于1时，失去1点体力并发动一次伤害为2的攻击。',lore:'Henry’s 1775 speech became associated with the words “Give me liberty, or give me death!” Its familiar wording comes from a later account.',lc:'1775年的演讲以“不自由，毋宁死”闻名；今天熟悉的措辞来自后世传记记述。',phrase:'Freedom demands courage.',word:'Liberty · 自由'},
+{id:'revere',name:'Paul Revere',short:'Revere',cn:'保罗·里维尔',skill:'Midnight Ride',scn:'午夜骑行',role:'Intelligence',faction:'Patriots',year:'1775',icon:'lantern',effect:'Once per game, when your ally is attacked, let them draw two cards before defending.',zh:'每局一次，队友遭到攻击时，使其先摸两张牌再防御。',lore:'Revere was one of the riders who carried warnings in April 1775. Longfellow’s later poem helped turn his ride into a national legend.',lc:'1775年4月，里维尔与其他传讯者传递警报。朗费罗的后世诗歌使这一故事更加著名。',phrase:'Watch out! I have important news.',word:'Communication · 沟通'},
+{id:'lafayette',name:'Marquis de Lafayette',short:'Lafayette',cn:'拉法耶特侯爵',skill:'Hero of Two Worlds',scn:'两个世界的英雄',role:'Aid',faction:'France',year:'1777–1789',icon:'ship',effect:'Once per game, give your ally one or two cards, then draw the same number.',zh:'每局一次，赠送队友1—2张手牌，再摸等量的牌。',lore:'Lafayette crossed the Atlantic in 1777 and later played a role in the French Revolution. His career connects the histories of two nations.',lc:'拉法耶特1777年前往美国参与独立战争，后来也参与法国大革命，因此有“两个世界的英雄”之称。',phrase:'You can count on my support.',word:'Solidarity · 团结'},
+{id:'george',name:'King George III',short:'George III',cn:'乔治三世',skill:'Reject the Olive Branch',scn:'拒绝橄榄枝',role:'Control',faction:'British Crown',year:'1775',icon:'branch',effect:'Once per game, cancel an enemy’s Field Supplies card before it restores HP.',zh:'每局一次，取消敌方一张战地补给牌的恢复效果。',lore:'The Continental Congress sent the Olive Branch Petition in 1775 seeking reconciliation. The king did not formally receive it; the conflict deepened.',lc:'1775年，大陆会议提交《橄榄枝请愿书》寻求和解，但乔治三世未正式接受，冲突进一步升级。',phrase:'I cannot accept these terms.',word:'Authority · 权威'},
+{id:'arnold',name:'Benedict Arnold',short:'Arnold',cn:'本尼迪克特·阿诺德',skill:'The Turncoat',scn:'倒戈者',role:'Theft',faction:'Defector',year:'1780',icon:'letter',effect:'Once per game, look at one opponent’s hand and take one card.',zh:'每局一次，查看一名敌人的手牌并获得其中一张。',lore:'Arnold attempted to hand West Point over to the British in 1780 and switched sides. His name became associated with betrayal in American culture.',lc:'1780年，阿诺德密谋将西点要塞交给英军，计划败露后倒戈，在美国文化中成为背叛的象征。',phrase:'How do you know whom to trust?',word:'Loyalty · 忠诚'},
+{id:'louis',name:'Louis XVI',short:'Louis XVI',cn:'路易十六',skill:'Royal Treasury',scn:'王室金库',role:'Resource support',faction:'France',year:'1778',icon:'crown',effect:'Once per game, discard one card to let your ally draw two cards.',zh:'每局一次，弃置一张手牌，使队友摸两张牌。',lore:'Under Louis XVI, France entered an alliance with the Americans in 1778 and provided financial and military support.',lc:'路易十六统治期间，法国于1778年与美国建立同盟，并提供财政与军事支持。',phrase:'Our resources can strengthen the alliance.',word:'Alliance · 同盟'}
+];
+const C=Object.fromEntries(CHARS.map(x=>[x.id,x]));
+const CARDS={attack:{name:'Attack',cn:'进攻',n:14,desc:'Deal 1 damage.',detail:'Target an opponent. They may block with Defense.',icon:'duel',type:'Action',color:'#874a45'},defense:{name:'Defense',cn:'防御',n:10,desc:'Block an Attack.',detail:'Play in response to an incoming Attack.',icon:'shield',type:'Response',color:'#476c83'},supply:{name:'Field Supplies',cn:'战地补给',n:6,desc:'Restore 1 HP.',detail:'Heal yourself or a living ally by 1 HP, up to 4.',icon:'supply',type:'Action',color:'#4f7560'},pamphlet:{name:'Revolutionary Pamphlet',cn:'革命传单',n:4,desc:'Draw two cards.',detail:'Draw two cards from the deck.',icon:'book',type:'Action',color:'#8b7446'},tea:{name:'Boston Tea Party',cn:'波士顿倾茶',n:4,desc:'Enemy discards a card.',detail:'Choose an opponent; they choose one card to discard.',icon:'ship',type:'Action',color:'#8b7446'},letter:{name:'Secret Letter',cn:'秘密书信',n:2,desc:'Give a card; draw one.',detail:'Give your ally another card from your hand, then draw one.',icon:'letter',type:'Action',color:'#73617e'}};
+const ICONS={river:'<path d="M7 46 Q20 37 32 46 T57 46 M7 53 Q20 44 32 53 T57 53"/><path d="M12 38 L51 38 L43 45 H19Z" fill="currentColor" fill-opacity=".22"/><path d="M30 38 V13 L47 18 L30 24 M23 37 L14 24 M37 37 L47 27"/>',kite:'<path d="M33 5 L53 25 L33 45 L13 25Z" fill="currentColor" fill-opacity=".17"/><path d="M33 5 V45 M13 25 H53 M33 45 Q20 50 30 55 L33 59 M33 59 H43 M38 55 V63"/><path d="M8 12 L4 20 H11 L7 28"/>',quill:'<path d="M14 53 L48 12 M20 44 Q5 18 52 7 Q51 38 28 42 M24 38 L42 31 M31 30 L48 23 M21 30 L32 31" fill="none"/><path d="M9 54 H44 L51 60 H6Z"/>',duel:'<path d="M12 8 L47 44 M52 8 L17 44 M8 7 L14 5 L20 13 M56 7 L50 5 L44 13 M40 50 L53 37 M24 50 L11 37 M47 44 L55 52 M17 44 L9 52"/><path d="M29 22 L32 12 L35 22"/>',book:'<path d="M32 15 Q19 7 7 12 V48 Q20 45 32 54 Q44 45 57 48 V12 Q44 7 32 15Z" fill="currentColor" fill-opacity=".12"/><path d="M32 15 V54 M13 22 L24 25 M13 30 L24 33 M40 25 L51 22 M40 33 L51 30"/>',flame:'<path d="M32 5 Q19 21 25 30 Q13 27 14 41 Q15 57 32 59 Q49 58 51 42 Q52 26 42 19 Q45 35 35 34 Q29 25 32 5Z" fill="currentColor" fill-opacity=".2"/><path d="M32 35 Q21 48 32 55 Q43 48 32 35Z"/>',lantern:'<path d="M25 13 V8 Q32 0 39 8 V13 M20 13 H44 L48 22 H16Z M18 22 L20 52 H44 L46 22 M16 52 H48 V58 H16Z M32 22 V52"/><path d="M32 30 Q21 42 32 47 Q43 42 32 30Z" fill="currentColor" fill-opacity=".35"/>',ship:'<path d="M7 45 H57 L47 55 H19Z" fill="currentColor" fill-opacity=".2"/><path d="M32 8 V45 M31 10 L13 40 H31 M35 15 L52 40 H35 M32 8 L46 11 L32 15 M5 60 Q18 55 31 60 T59 60"/>',branch:'<path d="M9 54 Q33 41 54 9 M19 45 Q8 31 12 26 Q24 29 24 42 M30 34 Q17 20 22 16 Q34 19 34 30 M40 24 Q33 11 38 6 Q48 9 44 19 M26 41 Q39 42 47 34 Q35 28 32 36 M40 27 Q53 27 59 20 Q48 15 44 22"/><circle cx="19" cy="38" r="2"/>',letter:'<rect x="7" y="15" width="50" height="35" rx="3" fill="currentColor" fill-opacity=".1"/><path d="M8 16 L32 35 L56 16 M8 49 L23 33 M56 49 L41 33"/><circle cx="32" cy="35" r="6" fill="#ad785c"/>',crown:'<path d="M8 18 L20 32 L32 10 L44 32 L56 18 L50 47 H14Z" fill="currentColor" fill-opacity=".2"/><path d="M15 47 H49 V53 H15Z M20 39 H44"/><circle cx="8" cy="15" r="3"/><circle cx="32" cy="7" r="3"/><circle cx="56" cy="15" r="3"/>',shield:'<path d="M32 6 Q43 14 54 15 V33 Q50 49 32 58 Q14 49 10 33 V15 Q21 14 32 6Z" fill="currentColor" fill-opacity=".15"/><path d="M32 15 V48 M19 29 H45"/>',supply:'<rect x="9" y="18" width="46" height="34" rx="3" fill="currentColor" fill-opacity=".13"/><path d="M23 18 V12 H41 V18 M32 26 V44 M23 35 H41"/>'};
+function icon(id,seal=false){return `<svg viewBox="0 0 64 64" class="${seal?'seal':''}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${seal?'<circle cx="32" cy="32" r="30.5" stroke-opacity=".45"/><circle cx="32" cy="32" r="27.5" stroke-opacity=".24"/><g transform="translate(7 7) scale(.78)">':''}${ICONS[id]||ICONS.book}${seal?'</g>':''}</svg>`}
+function sealStyle(c){const palette=c.faction==='France'?['#9d8050','#554a38']:c.faction==='British Crown'?['#a06359','#603d3b']:c.faction==='Defector'?['#826b8a','#4f425e']:['#4c798d','#263c53'];return `--seal-glow:${palette[0]};--seal-bg:${palette[1]};color:#eddbad`}
+function portraitArtwork(character){
+  return `<img class="portrait-image" src="assets/portraits/${character.id}.webp" alt="" width="508" height="508" decoding="async" draggable="false">`;
+}
+function hero(){return `<svg viewBox="0 0 600 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="grain" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".5" fill="#f0d6a7" opacity=".1"/></pattern><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b58e62"/><stop offset="1" stop-color="#ead2a0"/></linearGradient><linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#729493"/><stop offset="1" stop-color="#29464f"/></linearGradient></defs><rect width="600" height="260" fill="url(#sky)"/><circle cx="458" cy="65" r="35" fill="#f9e2aa"/><path d="M0 138 Q80 87 145 125 T299 121 T450 130 T600 102 V177 H0Z" fill="#9b9d87"/><path d="M0 151 Q70 121 130 147 T310 135 T485 146 T600 124 V180 H0Z" fill="#627e76"/><rect y="158" width="600" height="102" fill="url(#water)"/><g fill="none" stroke="#a4b6a4" stroke-opacity=".6"><path d="M30 177 H140 M420 181 H559 M80 205 H201 M397 218 H570 M10 235 H108 M290 245 H400 M190 178 H275"/></g><g stroke="#233a42" stroke-width="2"><path d="M314 193 L472 193 L443 217 H337Z" fill="#7b533e"/><path d="M379 192 V79 M378 85 L450 162 H378Z" fill="#f0dfb9"/><path d="M372 105 L323 166 H372Z" fill="#d6bd89"/><path d="M379 81 L413 87 L379 94Z" fill="#945549"/><path d="M45 169 L114 169 L102 179 H58Z" fill="#6e5441"/><path d="M82 168 V115 L108 155 H82Z" fill="#e7d5b1"/></g><path d="M0 241 Q68 230 118 246 L156 260 H0Z M600 226 Q543 230 507 260 H600Z" fill="#1f373d"/><g stroke="#263f46" stroke-width="1.5" fill="none"><path d="M159 62 q6 -5 12 0 q6 -5 12 0 M195 50 q5 -4 10 0 q5 -4 10 0 M218 83 q5 -4 10 0 q5 -4 10 0"/></g><rect width="600" height="260" fill="url(#grain)"/><rect x="9" y="9" width="582" height="242" rx="3" fill="none" stroke="#e7cf9f" opacity=".55"/></svg><div class="stamp">${tr('THE ATLANTIC WORLD','大西洋世界')} · 1775—1783</div>`}
+// --- Rendering and interface ---
+const $=id=>document.getElementById(id);let selected='washington', game=null, infoReturn=null, toastTimer;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const languageKey='liberty-and-loyalties-language';
+const gameVersion=document.title.match(/V[\d.]+$/)?.[0]??'';
+let language='en', infoPage=null, currentToast;
+try { if(localStorage.getItem(languageKey)==='zh-Hans')language='zh-Hans'; }catch{}
+const isChinese=()=>language==='zh-Hans';
+const tr=(en,zh)=>isChinese()?zh:en;
+const message=(en,zh)=>({en,zh});
+const localized=value=>value&&typeof value==='object'?tr(value.en,value.zh):value;
+const characterName=character=>tr(character.name,character.cn);
+const skillName=character=>tr(character.skill,character.scn);
+const skillEffect=character=>tr(character.effect,character.zh);
+const skillMessage=character=>message(character.skill,character.scn);
+const chineseShortNames={washington:'华盛顿',franklin:'富兰克林',jefferson:'杰斐逊',hamilton:'汉密尔顿',paine:'潘恩',henry:'亨利',revere:'里维尔',lafayette:'拉法耶特',george:'乔治三世',arnold:'阿诺德',louis:'路易十六'};
+const chineseRoles={Offense:'强攻',Counterattack:'反击',Support:'支援',Duel:'决斗',Draw:'摸牌','Burst damage':'爆发',Intelligence:'情报',Aid:'援助',Control:'压制',Theft:'窃取','Resource support':'资源支援'};
+const chineseFactions={Patriots:'独立派',France:'法国','British Crown':'英国王室',Defector:'倒戈者'};
+const chineseCards={
+  attack:{desc:'造成 1 点伤害。',detail:'选择一名对手。对手可以打出「防御」抵消进攻。'},
+  defense:{desc:'抵消一次进攻。',detail:'受到进攻时打出，抵消进攻。'},
+  supply:{desc:'恢复 1 点体力。',detail:'令自己或一名存活队友恢复 1 点体力，至多恢复到 4 点。'},
+  pamphlet:{desc:'摸两张牌。',detail:'从摸牌堆摸两张牌。'},
+  tea:{desc:'令对手弃一张牌。',detail:'选择一名对手，由其选择并弃置一张手牌。'},
+  letter:{desc:'交给队友一张牌，然后摸一张。',detail:'将另一张手牌交给队友，然后摸一张牌。'}
+};
+const cardName=type=>tr(CARDS[type].name,CARDS[type].cn);
+const cardDetail=type=>tr(CARDS[type].detail,chineseCards[type].detail);
+const oppositeLanguage=()=>tr('简体中文','English');
+const languageDescription=()=>tr('Switch to Simplified Chinese','切换为英文');
+function dialogLanguageButton(){
+  return `<button type="button" class="btn ghost language-toggle" data-dialog-language lang="${tr('zh-Hans','en')}" aria-label="${languageDescription()}">${oppositeLanguage()}</button>`;
+}
+function syncSoundButton(){
+  const button=$('soundToggle');
+  const enabled=window.BattleAudio?.enabled??false;
+  button.textContent=enabled?tr('Sound on','音效开'):tr('Sound off','音效关');
+  button.disabled=!window.BattleAudio;
+  button.setAttribute('aria-pressed',String(enabled));
+}
+function syncMusicButton(){
+  const button=$('musicToggle');
+  const enabled=window.GameMusic?.enabled??false;
+  button.textContent=enabled?tr('Music on','音乐开'):tr('Music off','音乐关');
+  button.disabled=!window.GameMusic;
+  button.setAttribute('aria-pressed',String(enabled));
+}
+window.addEventListener('gamemusicchange',syncMusicButton);
+function syncLanguage(){
+  syncSoundButton();
+  syncMusicButton();
+  document.documentElement.lang=language;
+  const chromeText={
+    brandName:tr('Liberty & Loyalties','自由与效忠'),
+    brandDescription:tr('An American Revolution card game','美国独立战争题材卡牌游戏'),
+    homeBtn:tr('New game','新对局'),archiveBtn:tr('Character archive','人物图鉴'),rulesBtn:tr('How to play','游戏规则'),
+    speedLabel:tr('AI speed','电脑行动速度'),languageToggle:oppositeLanguage(),
+    footerTitle:tr('LIBERTY & LOYALTIES','自由与效忠')+' · '+gameVersion,
+    footerDescription:tr('Historical inspiration · Fictional game mechanics · Offline single-player','历史题材 · 虚构玩法 · 离线单人对战')
+  };
+  for(const [id,text] of Object.entries(chromeText))$(id).textContent=text;
+  document.title=chromeText.brandName+' · '+gameVersion;
+  $('mainNavigation').setAttribute('aria-label',tr('Main navigation','主导航'));
+  $('languageToggle').setAttribute('aria-label',languageDescription());
+  $('languageToggle').lang=tr('zh-Hans','en');
+  $('infoOverlay').setAttribute('aria-label',tr('Information','游戏资料'));
+  $('choiceOverlay').setAttribute('aria-label',tr('Choose an action','选择操作'));
+  const speedNames=[tr('Normal','普通'),tr('Slow','缓慢'),tr('Fast','快速')];
+  Array.from($('speed').options).forEach((option,index)=>{option.textContent=speedNames[index];});
+}
+function toggleLanguage(){
+  const element=document.activeElement;
+  const fromChoice=$('choiceBody').contains(element);
+  const fromInfo=$('infoBody').contains(element);
+  language=tr('zh-Hans','en');
+  try { localStorage.setItem(languageKey,language); }catch{}
+  syncLanguage();
+  if(!game)renderHome();
+  else if(!game.animatingSkill)render(game);
+  if(infoPage){
+    const focusId=infoReturn?.id;
+    const loreId=infoReturn?.dataset.lore;
+    infoReturn=(focusId&&$(focusId))||(loreId&&$('main').querySelector(`[data-lore="${loreId}"]`))||infoReturn;
+    showInfoPage();
+    if(fromInfo)$('infoBody').querySelector('[data-dialog-language]').focus();
+  }
+  if(game?.pending&&game.choice){
+    const focusSelector=element?.dataset.opt!==undefined?`[data-opt="${element.dataset.opt}"]`:'[data-dialog-language]';
+    renderChoice(game);
+    if(fromChoice)$('choiceBody').querySelector(focusSelector)?.focus();
+  }
+  if(!$('toast').classList.contains('hidden'))$('toast').textContent=localized(currentToast);
+}
+function showHome(){
+  game=null;
+  window.GameMusic?.setScene('menu');
+  closeInfo();
+  $('choiceOverlay').classList.add('hidden');
+  renderHome();
+}
+function renderHome(){
+  $('main').innerHTML=
+    '<section class="intro"><div>' +
+      '<div class="eyebrow">'+tr('A strategy game inspired by history · 1775–1783','以历史为灵感的策略游戏 · 1775–1783')+'</div>' +
+      '<h1>'+tr('Liberty <em>&amp;</em><br>Loyalties.','自由<em>与</em>效忠')+'</h1>' +
+      '<p class="lead">'+tr('A nation divided. A future undecided. Choose a historical figure, form a team, and turn the tide with strategy and signature abilities.<br><span class="muted">自由与效忠 · 美国独立战争主题英文卡牌游戏</span>','局势分裂，前路未定。选择一位历史人物，与队友并肩作战，用卡牌策略和专属技能扭转战局。')+'</p>' +
+      '<div class="intro-meta">'+[tr('11 characters','11 名角色'),tr('1 human + 3 AI','1 名玩家与 3 名电脑'),tr('40 action cards','40 张行动牌'),tr('Offline / No account','离线 · 免登录')].map(text=>'<span class="pill">'+text+'</span>').join('')+'</div></div>' +
+      '<div class="hero-art">'+hero()+'</div>' +
+    '</section>' +
+    '<div class="section-head"><div><div class="eyebrow">'+tr('Assemble your team','组建队伍')+'</div><h2>'+tr('Choose your character','选择角色')+'</h2></div><button class="btn ghost" id="loreSelected">'+tr('View selected story','查看人物故事')+'</button></div>' +
+    '<div class="roster" id="roster">'+CHARS.map(rosterCard).join('')+'</div>' +
+    '<div class="selection-bar"><div><div class="eyebrow">'+tr('Selected character','已选角色')+'</div><h3 id="selectedName">'+characterName(C[selected])+'</h3><div class="sub" id="selectedEffect">'+skillEffect(C[selected])+'</div></div><button class="btn primary" id="startBtn">'+tr('Start battle →','开始对局 →')+'</button></div>';
+  $('roster').onclick=e=>{
+    const button=e.target.closest('[data-char]');
+    if(!button)return;
+    selected=button.dataset.char;
+    $('roster').querySelectorAll('[data-char]').forEach(card=>{
+      const active=card.dataset.char===selected;
+      card.classList.toggle('selected',active);
+      card.setAttribute('aria-pressed',active);
+    });
+    $('selectedName').textContent=characterName(C[selected]);
+    $('selectedEffect').textContent=skillEffect(C[selected]);
+  };
+  $('loreSelected').onclick=()=>openArchive(selected);
+  $('startBtn').onclick=()=>startGame(selected);
+}
+function rosterCard(character){
+  const active=character.id===selected;
+  return '<button class="character '+(active?'selected':'')+'" data-char="'+character.id+'" aria-pressed="'+active+'">' +
+    '<span class="check">✓</span><div class="char-art" style="'+sealStyle(character)+'">'+portraitArtwork(character)+'</div>' +
+    '<div class="char-text"><strong>'+characterName(character)+'</strong>' +
+    (isChinese()?'':'<div class="cn">'+character.cn+'</div>') +
+    '<div class="skill-label">'+skillName(character)+'</div><div class="role">'+tr(character.role,chineseRoles[character.role])+' · '+tr('4 HP','4 点体力')+'</div></div></button>';
+}
+function info(page){
+  if(!infoPage)infoReturn=document.activeElement;
+  infoPage=page;
+  showInfoPage();
+  $('infoBody').querySelector('[data-close]').focus();
+}
+function showInfoPage(){
+  $('infoBody').innerHTML=infoPage.kind==='archive'?archiveHtml(infoPage.id):rulesHtml();
+  $('infoOverlay').classList.remove('hidden');
+  if(infoPage.kind==='archive'&&infoPage.id)$('allArchive').onclick=()=>openArchive();
+}
+function closeInfo(){
+  $('infoOverlay').classList.add('hidden');
+  if(infoReturn?.isConnected)infoReturn.focus();
+  infoPage=null;
+  infoReturn=null;
+}
+function archiveEntry(character){
+  const fact=isChinese()?'<p class="fact">'+character.lc+'</p>':'<p class="fact">'+character.lore+'</p><p class="zh">'+character.lc+'</p>';
+  const effect=isChinese()?'<p>'+character.zh+'</p>':'<p>'+character.effect+'</p><p class="zh">'+character.zh+'</p>';
+  const languagePractice=isChinese()?'':'<p>“'+character.phrase+'” <span class="muted small">· Practice phrase</span></p>';
+  return '<article class="archive-entry"><div class="archive-heading"><div class="mini" style="'+sealStyle(character)+'">'+portraitArtwork(character)+'</div>' +
+    '<div><div class="eyebrow">'+character.year+' · '+tr(character.faction,chineseFactions[character.faction])+'</div><h3>'+characterName(character)+'</h3>' +
+    (isChinese()?'':'<div class="sub">'+character.cn+'</div>')+'</div></div>' +
+    '<b class="gold">'+tr(character.skill+' · '+character.scn,character.scn)+'</b>'+effect+fact +
+    '<p class="gold">'+tr(character.word,character.word.split(' · ')[1])+'</p>'+languagePractice+'</article>';
+}
+function openArchive(id){info({kind:'archive',id});}
+function infoHeading(eyebrow,title,description){
+  return '<div class="dialog-head"><div><div class="eyebrow">'+eyebrow+'</div><h2>'+title+'</h2><p class="sub">'+description+'</p></div>' +
+    '<div class="dialog-actions">'+dialogLanguageButton()+'<button class="btn ghost" data-close>'+tr('Close ×','关闭 ×')+'</button></div></div>';
+}
+function archiveHtml(id){
+  const heading=infoHeading(tr('Historical archive / 人物图鉴','人物图鉴'),id?characterName(C[id]):tr('Eleven figures. Eleven stories.','十一位人物，十一段故事'),
+    tr('Historical affiliations are separate from fictional battle teams. The practice phrases are original examples, not historical quotations.','图鉴介绍人物的历史身份。对局队伍由游戏分配。'));
+  const notice=tr('Character artwork is AI-generated and takes inspiration from 18th-century oil painting. Historical narratives are introductory summaries; literary traditions and game adaptations are distinguished in the text. See the project proposal for reference sources.','立绘由人工智能生成，风格取自 18 世纪油画。图鉴简述历史背景，并标出文学传说与游戏化改编。参考来源见项目策划案。');
+  return heading+'<div class="archive-grid">'+(id?[C[id]]:CHARS).map(archiveEntry).join('')+'</div><p class="notice">'+notice+'</p>' +
+    (id?'<button class="btn" style="margin-top:12px" id="allArchive">'+tr('View all characters','查看所有人物')+'</button>':'');
+}
+function openRules(){info({kind:'rules'});}
+function rulesHtml(){
+  const steps=[
+    [tr('01 / Prepare · 准备','一、准备'),tr('Four unique characters. You and one AI ally face two AI opponents. Everyone starts with 4 HP and 4 cards. Teams alternate turns.','四名不同角色参战。你和一名电脑队友迎战两名电脑对手。每人初始有 4 点体力和 4 张手牌，两队轮流行动。')],
+    [tr('02 / Draw &amp; act · 摸牌、出牌','二、摸牌与出牌'),tr('Draw 2 cards, then play action cards and use your signature ability. Normally one Attack per turn. Defense is only used in response.','先摸两张牌，再打出行动牌或发动专属技能。通常每回合只能打出一次「进攻」。「防御」用来响应对方的进攻。')],
+    [tr('03 / Finish · 弃牌、结束','三、弃牌与结束回合'),tr('Click End turn. Discard down to 4 cards. A player at 0 HP is eliminated; their remaining cards go to the discard pile.','点击「结束回合」，将手牌弃至 4 张。体力降到 0 的角色出局，剩余手牌放入弃牌堆。')],
+    [tr('04 / Win · 胜负','四、胜负'),tr('Eliminate the opposing team, or after six rounds compare total HP, then total cards. If both are equal, the match is a draw.','全歼敌队即可获胜。六轮后仍未决出胜负，则先比较两队总剩余体力，再比较总手牌数。两项都相同则为平局。')]
+  ];
+  return infoHeading(tr('Field manual / 新手指南','新手指南'),tr('How to play','游戏规则'),tr('A short team-based battle with simplified card rules.','使用简化卡牌规则的双队回合制对战。')) +
+    '<div class="rule-grid">'+steps.map(([title,body])=>'<div class="rule-tile"><b>'+title+'</b>'+body+'</div>').join('')+'</div>' +
+    '<h3>'+tr('The six action cards','六种通用牌')+'</h3><div class="rule-grid">'+Object.entries(CARDS).map(([type,card])=>'<div class="rule-tile"><b>'+tr(card.name+' · '+card.cn,card.cn)+' ×'+card.n+'</b>'+cardDetail(type)+'</div>').join('')+'</div>' +
+    '<h3>'+tr('Signature abilities','专属技能')+'</h3><p class="sub">'+tr('Each character can use their unique ability once per match. Active abilities are available on your turn. Reactive abilities (Franklin, Revere, George III) appear only when their trigger occurs. Hamilton’s Duel is separate from the normal Attack limit. Henry and Washington use an Attack card for their abilities.','每位角色每局可以发动一次专属技能。主动技能在自己回合使用。反应技能属于富兰克林、里维尔和乔治三世，满足触发条件时才会提示。汉密尔顿的决斗独立于普通进攻次数。亨利和华盛顿发动技能都需要一张「进攻」。')+'</p>' +
+    '<p class="notice">'+tr('Tip: click a character’s skill name to read its historical origin. If the deck runs out, the discard pile is shuffled back in. If both are empty, draw as many as possible. AI has the same rules and normally cannot inspect hidden enemy cards.','点击角色的技能名可以阅读历史典故。摸牌堆清空后，洗匀弃牌堆作为新的摸牌堆。如果两堆都空了，只摸能摸到的牌。电脑遵循相同规则，通常无法查看敌方手牌。')+'</p>';
+}
+$('infoOverlay').addEventListener('click',e=>{
+  if(e.target.closest('[data-dialog-language]'))toggleLanguage();
+  else if(e.target===$('infoOverlay')||e.target.closest('[data-close]'))closeInfo();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('choiceOverlay').classList.contains('hidden'))closeInfo()});
+$('archiveBtn').onclick=()=>openArchive();
+$('rulesBtn').onclick=openRules;
+$('languageToggle').onclick=toggleLanguage;
+$('soundToggle').onclick=()=>{
+  const audio=window.BattleAudio;
+  if(!audio)return;
+  audio.setEnabled(!audio.enabled);
+  syncSoundButton();
+};
+$('musicToggle').onclick=()=>{
+  const music=window.GameMusic;
+  if(!music)return;
+  music.setEnabled(!music.enabled);
+  syncMusicButton();
+};
+$('homeBtn').onclick=()=>{
+  if(game&&!game.over&&!confirm(tr('Leave this battle and start a new game?','离开当前对局并开始新对局？')))return;
+  abortGame();
+  showHome();
+};
+function toast(text){
+  currentToast=text;
+  $('toast').textContent=localized(text);
+  $('toast').classList.remove('hidden');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>$('toast').classList.add('hidden'),2200);
+}
+function cardHtml(card,enabled=true){
+  const details=CARDS[card.type];
+  const name=cardName(card.type), description=cardDetail(card.type);
+  const category=tr(details.type,details.type==='Response'?'响应牌':'行动牌');
+  return '<button class="action-card" data-card="'+card.id+'" style="--card-color:'+details.color+'" '+(enabled?'':'disabled')+
+    ' title="'+esc(description)+'" aria-label="'+esc(name+tr(': ','。')+description)+'"><div class="card-top"><small>'+category+'</small>'+icon(details.icon)+'</div>' +
+    '<div class="card-copy"><strong>'+name+'</strong>'+(isChinese()?'':'<span class="cn">'+details.cn+'</span>') +
+    '<span class="effect">'+tr(details.desc,chineseCards[card.type].desc)+'</span></div></button>';
+}
+function label(player,chinese=false){
+  if(chinese)return (player.human?'你 · ':'')+chineseShortNames[player.char.id];
+  return (player.human?'You · ':'')+player.char.short;
+}
+function seat(g,p){
+  const active=g.current===p.id&&!g.over, eliminated=p.hp<=0;
+  const tag=eliminated?tr('Eliminated','已出局'):active?tr('◆ Current turn','◆ 当前回合'):p.human?tr('You','你'):p.team===0?tr('AI ally','电脑队友'):tr('AI opponent','电脑对手');
+  const hp=tr(p.hp+'/4 HP','体力 '+p.hp+'/4');
+  const hand=tr(p.hand.length+' cards',p.hand.length+' 张手牌');
+  return '<article data-seat="'+p.id+'" class="seat team'+p.team+(active?' active':'')+(eliminated?' dead':'')+'">' +
+    '<div class="seat-art" style="'+sealStyle(p.char)+'">'+portraitArtwork(p.char)+'</div><div class="seat-detail">' +
+    '<div class="seat-tag">'+tag+'</div><div class="seat-name">'+characterName(p.char)+'</div>' +
+    '<div class="seat-info"><span class="hearts" aria-hidden="true">'+'♥'.repeat(p.hp)+'<span class="empty">'+'♥'.repeat(4-p.hp)+'</span></span><span>'+hp+'</span><span title="'+hand+'" aria-label="'+hand+'">▤ '+p.hand.length+'</span></div>' +
+    '<button class="seat-skill" data-lore="'+p.char.id+'">'+skillName(p.char)+'</button><div class="seat-status">'+(p.used?tr('Ability used','技能已用'):tr('Ability ready','技能可用'))+'</div></div></article>';
+}
+function phaseLabel(g){
+  if(g.over)return tr('Game over','对局结束');
+  return {
+    human:tr('Action phase','出牌阶段'),discard:tr('Discard phase','弃牌阶段'),
+    draw:tr('Draw phase','摸牌阶段'),starting:tr('Preparing','准备阶段'),ai:tr('Opponent or ally turn','电脑回合')
+  }[g.phase]??'';
+}
+function battleStatus(g){
+  if(g.over)return localized(g.result.title);
+  if(g.phase==='human')return g.busy?tr('Resolving action…','正在结算…'):tr('Your action phase','轮到你出牌');
+  if(g.phase==='ai'){
+    const character=g.players[g.current].char;
+    return tr(character.short+' is thinking…',chineseShortNames[character.id]+'正在思考…');
+  }
+  return phaseLabel(g);
+}
+function render(g){
+  if(game!==g||g.testing)return;
+  const player=g.players[0];
+  const canPlayCards=g.phase==='human'&&!g.busy&&!g.over&&player.hp>0;
+  const round=tr('Round '+Math.min(g.round,6)+' / 6','第 '+Math.min(g.round,6)+' / 6 轮');
+  const gameState=g.over?tr('Complete','已结束'):player.hp<=0?tr('Spectating','观战中'):tr('Single player','单人对战');
+  const note=g.over?tr('See the result above.','对局结果见上方。'):player.hp<=0?tr('Your ally fights on.','队友仍在战斗。'):canPlayCards?tr('Play a card or use your ability.','可以出牌或发动技能。'):tr('Watch the battle log.','战况见对局战报。');
+  $('main').innerHTML=(g.over?resultHtml(g.result):'')+
+    '<div class="match-head"><div><div class="eyebrow">'+tr('The battlefield','战场')+'</div><h2>'+(g.over?tr('Final standings','最终战况'):tr('Battle in progress','对局进行中'))+'</h2></div>' +
+    '<div class="round-info"><span class="pill">'+round+'</span><span class="pill">'+tr('2V2 · Open teams','双人组队 · 队伍公开')+'</span><span class="pill">'+gameState+'</span></div></div>' +
+    '<div class="battle-layout"><section class="tabletop" aria-label="'+tr('Battlefield','对战区域')+'">' +
+    '<div class="team-line">'+tr('Crimson team · Opponents','赤队 · 对手')+'</div><div class="seats">'+seat(g,g.players[1])+seat(g,g.players[3])+'</div>' +
+    '<div class="center-table"><div class="pile"><b>'+g.deck.length+'</b><span>'+tr('Draw','摸牌堆')+'</span></div><div class="table-status"><div class="eyebrow">'+phaseLabel(g)+'</div>' +
+    '<h3>'+battleStatus(g)+'</h3><div class="sub small">'+note+'</div></div><div class="pile discard"><b>'+g.discard.length+'</b><span>'+tr('Discard','弃牌堆')+'</span></div></div>' +
+    '<div class="team-line blue">'+tr('Blue team · You &amp; ally','蓝队 · 你和队友')+'</div><div class="seats">'+seat(g,player)+seat(g,g.players[2])+'</div></section>' +
+    journalHtml(g)+'</div>'+handHtml(g,player,canPlayCards);
+  document.querySelectorAll('[data-lore]').forEach(button=>button.onclick=()=>openArchive(button.dataset.lore));
+  document.querySelectorAll('[data-card]').forEach(button=>button.onclick=()=>humanAction(g,()=>playCard(g,player,Number(button.dataset.card))));
+  $('skillBtn').onclick=()=>humanAction(g,()=>useActiveSkill(g,player));
+  $('endBtn').onclick=()=>endHuman(g);
+  renderSeatFeedback(g);
+  if(g.over){
+    $('again').onclick=()=>{abortGame();showHome();};
+    $('resultArchive').onclick=()=>openArchive();
+  }
+}
+function resultHtml(result){
+  return '<div class="result"><div><div class="eyebrow">'+tr('Battle complete','对局结束')+' · '+localized(result.reason)+'</div>' +
+    '<h2>'+localized(result.title)+'</h2><p class="sub">'+localized(result.score)+' · '+tr('Reflection: What made cooperation effective?','想一想：哪些配合帮助了队伍？')+'</p></div>' +
+    '<div class="actions"><button class="btn primary" id="again">'+tr('Play again','再来一局')+'</button><button class="btn ghost" id="resultArchive">'+tr('Explore history','查看人物图鉴')+'</button></div></div>';
+}
+function journalHtml(g){
+  const heading=tr('Battle journal','对局战报');
+  const entries=g.logs.slice(-100).reverse().map(entry=>
+    '<div class="log-entry '+entry.kind+'"><span class="time">'+tr('Round '+entry.r,'第 '+entry.r+' 轮')+' · '+entry.step+'</span>'+esc(tr(entry.text,entry.zh))+'</div>'
+  );
+  const character=g.culture;
+  const spotlight=character
+    ? '<strong>'+esc(skillName(character))+'</strong> · '+esc(tr(character.word,character.word.split(' · ')[1]))+
+      (isChinese()?'':'<br>“'+esc(character.phrase)+'”')
+    : tr('Use a signature ability to discover its cultural vocabulary.','发动专属技能后，这里会显示相关的文化词汇。');
+  return '<aside class="side"><div class="side-header"><h3>'+heading+'</h3><span class="eyebrow">'+tr('Live log','实时记录')+'</span></div>' +
+    '<div class="log" role="log" aria-label="'+heading+'">'+entries.join('')+'</div><div class="culture-note"><div class="eyebrow">'+tr('Cultural spotlight','文化拾遗')+'</div><p>'+spotlight+'</p></div></aside>';
+}
+function handHtml(g,player,canPlayCards){
+  const attackCount=g.attacked?'1':'0';
+  const note=player.hp<=0?tr('Eliminated — your ally may still win.','你已出局，队友仍有机会获胜。'):g.over?tr('Battle ended.','对局已结束。'):canPlayCards
+    ?tr('Attack used: '+attackCount+'/1 · Click a card to play it.','已用进攻 '+attackCount+'/1 · 点击手牌出牌。')
+    :tr('Wait for your turn or a response prompt.','请等待自己的回合或响应提示。');
+  const skillButton=player.used?tr('Ability used','技能已用'):reactive(player)?tr('Reactive ability','反应技能'):skillName(player.char);
+  const cards=player.hand.length
+    ? player.hand.map(card=>cardHtml(card,canPlayCards&&canPlay(g,player,card))).join('')
+    : '<div class="empty-hand">'+tr('No cards in hand.','没有手牌。')+'</div>';
+  return '<section class="hand-panel"><div class="hand-head"><div><h3>'+tr('Your hand','你的手牌')+' <span class="muted" style="font-size:14px">('+player.hand.length+')</span></h3><div class="sub">'+note+'</div></div>' +
+    '<div class="hand-tools"><button class="btn skillbtn" id="skillBtn" '+(canPlayCards&&activeSkillAvailable(g,player)?'':'disabled')+
+    ' title="'+esc(skillEffect(player.char))+'">✦ '+skillButton+'</button><button class="btn primary" id="endBtn" '+(canPlayCards?'':'disabled')+'>'+tr('End turn →','结束回合 →')+'</button></div></div>' +
+    '<div class="hand">'+cards+'</div></section>';
+}
+// --- Game state, rules and AI (no external model) ---
+const ABORT=Symbol('aborted');function guard(g){if(g.cancelled||game!==g)throw ABORT}
+function shuffle(arr){for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr}
+function makeGame(id){const others=shuffle(CHARS.filter(c=>c.id!==id)).slice(0,3);const roster=[C[id],...others];let n=0;return {players:roster.map((char,i)=>({id:i,char,human:i===0,team:i%2,hp:4,hand:[],used:false})),deck:shuffle(Object.entries(CARDS).flatMap(([type,d])=>Array.from({length:d.n},()=>({type,id:++n})))),discard:[],round:1,current:0,phase:'starting',logs:[],attacked:false,busy:false,over:false,result:null,culture:null,step:0,cancelled:false,pending:null,endResolve:null,testing:false}}
+function log(g,text,kind=''){
+  g.logs.push({r:g.round,step:String(++g.step).padStart(3,'0'),text:text.en,zh:text.zh,kind});
+  if(g.logs.length>500)g.logs.shift();
+}
+function enemy(g,p){return g.players.filter(x=>x.team!==p.team&&x.hp>0)}function ally(g,p){return g.players.find(x=>x.team===p.team&&x.id!==p.id&&x.hp>0)}function friends(g,p){return g.players.filter(x=>x.team===p.team&&x.hp>0)}function living(g){return g.players.filter(x=>x.hp>0)}function weakest(a){return [...a].sort((x,y)=>x.hp-y.hp||x.hand.length-y.hand.length||x.id-y.id)[0]}
+function draw(g,p,n){if(p.hp<=0)return 0;let count=0;for(let i=0;i<n;i++){if(!g.deck.length&&g.discard.length){g.deck=shuffle(g.discard.splice(0));log(g,message('The discard pile was shuffled into a new deck.','弃牌堆洗匀后成为新的摸牌堆。'))}if(!g.deck.length)break;p.hand.push(g.deck.pop());count++}if(count)log(g,message(`${label(p)} drew ${count} card${count!==1?'s':''}.`,`${label(p,true)}摸了 ${count} 张牌。`));return count}
+function take(p,id){const i=p.hand.findIndex(c=>c.id===id);return i<0?null:p.hand.splice(i,1)[0]}
+function spend(g,p,id){const c=take(p,id);if(c)g.discard.push(c);return c}
+function countType(p,type){return p.hand.filter(c=>c.type===type).length}
+const seatFeedback=new WeakMap();
+function playBattleSound(g,cue){
+  if(!g.testing)window.BattleAudio?.play(cue);
+}
+function noteSeatFeedback(g,player,type,text,cue){
+  if(g.testing)return;
+  const entries=seatFeedback.get(g)??[];
+  entries.push({id:player.id,type,text,expires:performance.now()+860});
+  seatFeedback.set(g,entries);
+  playBattleSound(g,cue);
+}
+function renderSeatFeedback(g){
+  const entries=seatFeedback.get(g);
+  if(!entries)return;
+  const now=performance.now();
+  const liveEntries=entries.filter(entry=>entry.expires>now);
+  if(liveEntries.length)seatFeedback.set(g,liveEntries);
+  else seatFeedback.delete(g);
+  for(const entry of liveEntries){
+    const seat=$('main').querySelector(`[data-seat="${entry.id}"]`);
+    window.BattleEffects?.feedback(seat,{type:entry.type,text:localized(entry.text),duration:entry.expires-now});
+  }
+}
+function damage(g,p,n){if(p.hp<=0)return 0;const d=Math.min(p.hp,n);p.hp-=d;noteSeatFeedback(g,p,'damage',message(`−${d} HP`,`−${d} 体力`),'hit');log(g,message(`${label(p)} lost ${d} HP. (${p.hp}/4)`,`${label(p,true)}失去 ${d} 点体力，剩余 ${p.hp}/4。`),'damage');if(p.hp===0){g.discard.push(...p.hand.splice(0));log(g,message(`${label(p)} was eliminated.`,`${label(p,true)}已出局。`),'damage')}return d}
+function heal(g,p){if(p.hp>0&&p.hp<4){p.hp++;noteSeatFeedback(g,p,'heal',message('+1 HP','+1 体力'),'heal');log(g,message(`${label(p)} recovered 1 HP. (${p.hp}/4)`,`${label(p,true)}恢复 1 点体力，当前 ${p.hp}/4。`),'heal')}}
+async function useSkill(g,p,target=p) {
+  p.used=true;
+  g.culture=p.char;
+  log(g,message(`${label(p)} activated ${p.char.skill}.`,`${label(p,true)}发动了「${p.char.scn}」。`),'skill');
+  if(g.testing)return;
+
+  render(g);
+  const table=$('main').querySelector('.tabletop');
+  const source=table.querySelector(`[data-seat="${p.id}"]`);
+  const destination=table.querySelector(`[data-seat="${target.id}"]`);
+  const character=p.char;
+  const speed=Number($('speed').value);
+  const effects=window.BattleEffects;
+  if(!effects)return;
+
+  g.animatingSkill=true;
+  try{
+    window.BattleAudio?.play(character.id,{impactDelay:effects.impactDelay(character.id,speed)});
+    await effects.play({
+      table,source,target:destination,character,speed,
+      characterName:characterName(character),title:skillName(character),
+      subtitle:isChinese()?'':character.scn,
+      portraitUrl:source.querySelector('.portrait-image').src,
+      motif:icon(character.icon)
+    });
+  }finally{
+    delete g.animatingSkill;
+  }
+  guard(g);
+}
+function checkWin(g,limit=false){
+  if(g.over)return true;
+  const hp=[0,1].map(team=>g.players.filter(player=>player.team===team).reduce((sum,player)=>sum+player.hp,0));
+  const hands=[0,1].map(team=>g.players.filter(player=>player.team===team).reduce((sum,player)=>sum+player.hand.length,0));
+  if(!limit&&hp.every(value=>value>0))return false;
+  const winner=hp[0]===hp[1]?(hands[0]===hands[1]?-1:hands[0]>hands[1]?0:1):hp[0]>hp[1]?0:1;
+  const title=winner===0?message('Victory!','胜利！'):winner===1?message('Defeat','战败'):message('A drawn battle','平局');
+  const reason=limit?message('Six rounds completed','六轮结束'):message('Team eliminated','一方全员出局');
+  const score=message(
+    'Blue '+hp[0]+' HP / '+hands[0]+' cards · Crimson '+hp[1]+' HP / '+hands[1]+' cards',
+    '蓝队体力 '+hp[0]+'，手牌 '+hands[0]+' 张 · 赤队体力 '+hp[1]+'，手牌 '+hands[1]+' 张'
+  );
+  g.over=true;
+  g.phase='complete';
+  g.result={winner,title,reason,score};
+  if(!g.testing)window.GameMusic?.setScene('result');
+  playBattleSound(g,winner===0?'victory':winner===1?'defeat':'draw');
+  log(g,message(title.en+' '+reason.en+'.',title.zh+' · '+reason.zh+'。'),'skill');
+  return true;
+}
+function reactive(p){return ['franklin','revere','george'].includes(p.char.id)}
+function activeSkillAvailable(g,p){if(p.used||p.hp<=0||reactive(p)||g.over)return false;const a=ally(g,p),en=enemy(g,p);switch(p.char.id){case'washington':return !g.attacked&&countType(p,'attack')>0&&en.length>0;case'henry':return p.hp>1&&!g.attacked&&countType(p,'attack')>0&&en.length>0;case'hamilton':return countType(p,'attack')>0&&en.length>0;case'lafayette':case'louis':return !!a&&p.hand.length>0;case'arnold':return en.some(x=>x.hand.length>0);default:return true}}
+function canPlay(g,p,c){if(p.hp<=0||g.over)return false;switch(c.type){case'defense':return false;case'attack':return !g.attacked&&enemy(g,p).length>0;case'supply':return friends(g,p).some(x=>x.hp<4);case'tea':return enemy(g,p).some(x=>x.hand.length>0);case'letter':return !!ally(g,p)&&p.hand.length>=2;default:return true}}
+function pace(g,f=1){guard(g);return new Promise(resolve=>setTimeout(()=>resolve(),g.testing?0:Math.max(0,Number($('speed').value)*f))).then(()=>guard(g))}
+function isHuman(g,p){return p.human&&!g.testing}
+function renderChoice(g){
+  const {title,desc,opts}=g.choice;
+  $('choiceBody').innerHTML='<div class="choice-heading"><div class="eyebrow">'+tr('Decision required / 请选择','请选择')+'</div>'+dialogLanguageButton()+'</div>'+
+    '<h2>'+esc(localized(title))+'</h2><p class="sub">'+esc(localized(desc))+'</p><div class="options">'+opts.map((option,index)=>
+      '<button class="option" data-opt="'+index+'"><div><strong>'+esc(localized(option.title))+'</strong>'+
+      (option.sub?'<small>'+esc(localized(option.sub))+'</small>':'')+'</div><span class="arrow">→</span></button>'
+    ).join('')+'</div>';
+}
+function pick(g,title,desc,opts){
+  guard(g);
+  return new Promise(resolve=>{
+    g.pending=resolve;
+    g.choice={title,desc,opts};
+    renderChoice(g);
+    $('choiceOverlay').classList.remove('hidden');
+    $('choiceBody').querySelector('[data-opt]')?.focus();
+    $('choiceBody').onclick=e=>{
+      if(e.target.closest('[data-dialog-language]')){
+        toggleLanguage();
+        return;
+      }
+      const button=e.target.closest('[data-opt]');
+      if(!button||game!==g||!g.pending)return;
+      const value=opts[Number(button.dataset.opt)].value;
+      g.pending=null;
+      g.choice=null;
+      $('choiceOverlay').classList.add('hidden');
+      resolve(value);
+    };
+  }).then(value=>{guard(g);return value;});
+}
+const cancelChoice=()=>({title:message('Cancel','取消'),value:null});
+async function target(g,p,arr,title=message('Choose a target','选择目标'),cancel=true,prefer=null){
+  if(!arr.length)return null;
+  if(!isHuman(g,p))return prefer||weakest(arr);
+  const options=arr.map(player=>({
+    title:message(player.char.name,player.char.cn),
+    sub:message(
+      (player.team===p.team?'Friendly':'Opponent')+' · '+player.hp+'/4 HP · '+player.hand.length+' cards',
+      (player.team===p.team?'己方':'对手')+' · 体力 '+player.hp+'/4 · 手牌 '+player.hand.length+' 张'
+    ),
+    value:player.id
+  }));
+  if(cancel)options.push(cancelChoice());
+  const value=await pick(g,title,message('Select a character to continue.','选择一名角色以继续。'),options);
+  return value===null?null:g.players[value];
+}
+function valueCard(p,c){switch(c.type){case'defense':return countType(p,'defense')>1?3:8;case'supply':return p.hp<4?9:5;case'attack':return 6;case'pamphlet':return 7;case'tea':return 4;case'letter':return 2;default:return 3}}
+function leastCard(p,arr){return [...arr].sort((a,b)=>valueCard(p,a)-valueCard(p,b)||a.id-b.id)[0]}
+async function chooseCard(g,p,arr,title,desc,cancel=true,aiChoice=null){
+  if(!arr.length)return null;
+  if(!isHuman(g,p))return aiChoice||leastCard(p,arr);
+  const options=arr.map(card=>({
+    title:message(CARDS[card.type].name,CARDS[card.type].cn),
+    sub:message(CARDS[card.type].detail,chineseCards[card.type].detail),
+    value:card.id
+  }));
+  if(cancel)options.push(cancelChoice());
+  const id=await pick(g,title,desc,options);
+  return id===null?null:arr.find(card=>card.id===id);
+}
+async function yes(g,p,title,desc,yesText,noText,ai){
+  if(!isHuman(g,p))return ai;
+  return await pick(g,title,desc,[{title:yesText,value:true},{title:noText,value:false}]);
+}
+async function attack(g,p,t,c,ability=null){if(!c||c.type!=='attack'||g.attacked||!enemy(g,p).includes(t))return false;spend(g,p,c.id);g.attacked=true;if(ability){await useSkill(g,p,t);if(ability==='henry')damage(g,p,1)}else playBattleSound(g,'card');const need=ability==='washington'?2:1,amt=ability==='henry'?2:1;log(g,message(`${label(p)} attacked ${label(t)} (${amt} damage; ${need} Defense needed).`,`${label(p,true)}向${label(t,true)}发起进攻，伤害为 ${amt}，需 ${need} 张「防御」抵消。`));render(g);await pace(g,.55);const a=ally(g,t);if(a&&a.char.id==='revere'&&!a.used&&await yes(g,a,skillMessage(a.char),message(`${label(t)} is under attack. Let your ally draw two cards before defending?`,`${label(t,true)}遭到进攻。要让队友在防御前先摸两张牌吗？`),message('Use Midnight Ride','发动午夜骑行'),message('Save ability','保留技能'),countType(t,'defense')<need)){await useSkill(g,a,t);draw(g,t,2);render(g);await pace(g,.4)}
+if(countType(t,'defense')>=need&&await yes(g,t,message('Incoming Attack','受到进攻'),message(`${label(p)} attacks you. Spend ${need} Defense card${need===1?'':'s'} to block ${amt} damage?`,`${label(p,true)}向你发起进攻。要打出 ${need} 张「防御」来抵消 ${amt} 点伤害吗？`),message(`Defend (${need})`,`防御（${need} 张）`),message('Take damage','承受伤害'),true)){for(let i=0;i<need;i++)spend(g,t,t.hand.find(c=>c.type==='defense').id);noteSeatFeedback(g,t,'defend',message('Blocked','已格挡'),'block');log(g,message(`${label(t)} blocked the attack.`,`${label(t,true)}抵消了进攻。`),'heal')}
+else{damage(g,t,amt);if(t.hp>0&&t.char.id==='franklin'&&!t.used&&p.hp>0&&await yes(g,t,skillMessage(t.char),message(`You survived the attack. Deal 1 damage back to ${label(p)}?`,`你在进攻中幸存。要反击并对${label(p,true)}造成 1 点伤害吗？`),message('Counterattack','反击'),message('Save ability','保留技能'),true)){await useSkill(g,t,p);damage(g,p,1)}}checkWin(g);render(g);return true}
+async function discardOne(g,p,reason){if(!p.hand.length)return;const c=await chooseCard(g,p,p.hand.slice(),reason,message('Choose one card to discard.','请选择一张手牌弃置。'),false);if(c){spend(g,p,c.id);log(g,message(`${label(p)} discarded a card.`,`${label(p,true)}弃置了一张牌。`))}}
+async function playCard(g,p,id){guard(g);const c=p.hand.find(x=>x.id===id);if(!c||!canPlay(g,p,c))return false;let t,a,gift;switch(c.type){case'attack':t=await target(g,p,enemy(g,p),message('Attack an opponent','选择进攻目标'));if(!t)return false;return attack(g,p,t,c);case'supply':t=await target(g,p,friends(g,p).filter(x=>x.hp<4),message('Restore 1 HP','选择恢复 1 点体力的角色'));if(!t)return false;spend(g,p,id);playBattleSound(g,'card');log(g,message(`${label(p)} played Field Supplies on ${label(t)}.`,`${label(p,true)}对${label(t,true)}使用了「战地补给」。`));render(g);const king=enemy(g,p).find(x=>x.char.id==='george'&&!x.used);if(king&&await yes(g,king,skillMessage(king.char),message(`${label(p)} wants to restore ${label(t)}’s HP. Cancel the supplies?`,`${label(p,true)}准备为${label(t,true)}恢复体力。要取消这张「战地补给」的效果吗？`),message('Reject the supplies','取消补给'),message('Save ability','保留技能'),true)){await useSkill(g,king,t);log(g,message('Field Supplies was cancelled.','「战地补给」的效果被取消。'),'skill')}else heal(g,t);break;case'pamphlet':spend(g,p,id);playBattleSound(g,'card');log(g,message(`${label(p)} played Revolutionary Pamphlet.`,`${label(p,true)}打出了「革命传单」。`));draw(g,p,2);break;case'tea':t=await target(g,p,enemy(g,p).filter(x=>x.hand.length),message(CARDS.tea.name,CARDS.tea.cn));if(!t)return false;spend(g,p,id);playBattleSound(g,'card');log(g,message(`${label(p)} played Boston Tea Party on ${label(t)}.`,`${label(p,true)}对${label(t,true)}使用了「波士顿倾茶」。`));render(g);await discardOne(g,t,message(CARDS.tea.name,CARDS.tea.cn));break;case'letter':a=ally(g,p);gift=await chooseCard(g,p,p.hand.filter(x=>x.id!==id),message('Send a Secret Letter','发送秘密书信'),message(`Give one card to ${label(a)}, then draw one.`,`交给${label(a,true)}一张手牌，然后摸一张牌。`),true);if(!gift)return false;spend(g,p,id);playBattleSound(g,'card');a.hand.push(take(p,gift.id));log(g,message(`${label(p)} sent a card to ${label(a)}.`,`${label(p,true)}交给${label(a,true)}一张牌。`));draw(g,p,1);break;default:return false}checkWin(g);render(g);return true}
+async function useActiveSkill(g,p){guard(g);if(!activeSkillAvailable(g,p))return false;const a=ally(g,p),en=enemy(g,p);let t,c,c2,arr;switch(p.char.id){case'washington':case'henry':t=await target(g,p,en,skillMessage(p.char));if(!t)return false;return attack(g,p,t,p.hand.find(x=>x.type==='attack'),p.char.id);case'hamilton':t=await target(g,p,en,skillMessage(p.char));if(!t)return false;c=p.hand.find(x=>x.type==='attack');spend(g,p,c.id);await useSkill(g,p,t);log(g,message(`${label(p)} challenged ${label(t)} to a duel.`,`${label(p,true)}向${label(t,true)}发起决斗。`));render(g);if(countType(t,'attack')&&await yes(g,t,message('Accept the Duel','应对决斗'),message('Discard one Attack to avoid losing 1 HP.','弃置一张「进攻」，否则失去 1 点体力。'),message('Discard Attack','弃置进攻'),message('Lose 1 HP','失去 1 点体力'),true)){spend(g,t,t.hand.find(x=>x.type==='attack').id);noteSeatFeedback(g,t,'defend',message('Parried','已化解'),'block');log(g,message(`${label(t)} discarded an Attack to survive the duel.`,`${label(t,true)}弃置一张「进攻」，免受决斗伤害。`))}else damage(g,t,1);break;case'jefferson':{const min=Math.min(...living(g).map(x=>x.hand.length));arr=living(g).filter(x=>x.hand.length===min);t=await target(g,p,arr,skillMessage(p.char),true,arr.find(x=>x.team===p.team));if(!t)return false;await useSkill(g,p,t);draw(g,t,2);break}case'paine':await useSkill(g,p);draw(g,p,2);break;case'lafayette':c=await chooseCard(g,p,p.hand.slice(),skillMessage(p.char),message(`Give ${label(a)} one or two cards.`,`交给${label(a,true)}一张或两张牌。`));if(!c)return false;arr=p.hand.filter(x=>x.id!==c.id);if(arr.length){if(isHuman(g,p))c2=await chooseCard(g,p,arr,message('Optional second card','可再选一张牌'),message('Cancel to give only the first card.','点击「取消」则只交出第一张牌。'),true);else if(p.hand.length>=3)c2=leastCard(p,arr)}await useSkill(g,p,a);a.hand.push(take(p,c.id));if(c2)a.hand.push(take(p,c2.id));log(g,message(`${label(p)} gave ${c2?2:1} card(s) to ${label(a)}.`,`${label(p,true)}交给${label(a,true)} ${c2?2:1} 张牌。`));draw(g,p,c2?2:1);break;case'louis':c=await chooseCard(g,p,p.hand.slice(),skillMessage(p.char),message(`Discard one card to let ${label(a)} draw two.`,`弃置一张牌，让${label(a,true)}摸两张牌。`));if(!c)return false;spend(g,p,c.id);await useSkill(g,p,a);draw(g,a,2);break;case'arnold':t=await target(g,p,en.filter(x=>x.hand.length),skillMessage(p.char));if(!t)return false;c=await chooseCard(g,p,t.hand.slice(),message('Inspect the opponent’s hand','查看对手的手牌'),message(`Choose a card to take from ${label(t)}.`,`选择${label(t,true)}的一张手牌并获得它。`),true,[...t.hand].sort((x,y)=>valueCard(p,y)-valueCard(p,x))[0]);if(!c)return false;await useSkill(g,p,t);p.hand.push(take(t,c.id));log(g,message(`${label(p)} took a card from ${label(t)}.`,`${label(p,true)}获得了${label(t,true)}的一张牌。`));break;default:return false}checkWin(g);render(g);return true}
+// AI's decisions use public HP/hand counts plus its own hand, except Arnold's authorized reveal.
+function aiWantsSkill(g,p){if(!activeSkillAvailable(g,p))return false;const a=ally(g,p);switch(p.char.id){case'washington':return true;case'henry':return p.hp>=3&&enemy(g,p).some(x=>x.hp<=2);case'jefferson':{const m=Math.min(...living(g).map(x=>x.hand.length));return friends(g,p).some(x=>x.hand.length===m)}case'hamilton':return countType(p,'attack')>=2||g.attacked;case'paine':return p.hand.length<=4;case'lafayette':case'louis':return !!a&&a.hand.length<=4&&p.hand.length>=2;case'arnold':return true;default:return false}}
+async function aiTurn(g,p){let loops=0;while(p.hp>0&&!g.over&&loops++<14){guard(g);let act=null;const find=t=>p.hand.find(c=>c.type===t&&canPlay(g,p,c));if(find('supply'))act=()=>playCard(g,p,find('supply').id);else if(aiWantsSkill(g,p))act=()=>useActiveSkill(g,p);else if(find('pamphlet')&&p.hand.length<=7)act=()=>playCard(g,p,find('pamphlet').id);else if(find('attack'))act=()=>playCard(g,p,find('attack').id);else if(find('tea'))act=()=>playCard(g,p,find('tea').id);else if(find('letter')&&ally(g,p)?.hand.length<=4&&p.hand.length>=3)act=()=>playCard(g,p,find('letter').id);else if(p.char.id==='hamilton'&&activeSkillAvailable(g,p)&&countType(p,'attack'))act=()=>useActiveSkill(g,p);if(!act)break;await pace(g,.42);const ok=await act();if(!ok)break;render(g)}if(loops>14)log(g,message(`${label(p)} reached the AI action limit.`,`${label(p,true)}已达到电脑行动次数上限。`))}
+function waitHuman(g){return new Promise(resolve=>{g.endResolve=resolve;g.busy=false;g.phase='human';render(g)})}
+function endHuman(g){if(game!==g||g.phase!=='human'||g.busy||g.over||!g.endResolve)return;const r=g.endResolve;g.endResolve=null;g.busy=true;g.phase='discard';render(g);r()}
+async function humanAction(g,fn){if(game!==g||g.busy||g.over||g.phase!=='human')return;g.busy=true;render(g);try{await fn();guard(g);g.busy=false;if(g.over||g.players[0].hp===0){const r=g.endResolve;g.endResolve=null;r?.()}render(g)}catch(e){if(e===ABORT)return;console.error(e);g.busy=false;log(g,message('An unexpected action error occurred.','操作时发生意外错误。'),'damage');render(g);toast(message('Action error. Try ending your turn.','操作出错，可以尝试结束回合。'))}}
+async function loop(g){try{for(const p of g.players)draw(g,p,4);log(g,message('Battle begins. The Blue team acts first.','对局开始，蓝队先行动。'));for(g.round=1;g.round<=6&&!g.over;g.round++){for(const p of g.players){guard(g);if(g.over)break;if(p.hp<=0)continue;g.current=p.id;g.attacked=false;g.phase='draw';log(g,message(`${label(p)} begins a turn.`,`${label(p,true)}的回合开始。`));draw(g,p,2);render(g);await pace(g,.55);if(isHuman(g,p))await waitHuman(g);else{g.phase='ai';render(g);await aiTurn(g,p)}guard(g);if(g.over)break;g.phase='discard';render(g);while(p.hp>0&&p.hand.length>4){await discardOne(g,p,message('End of turn · discard to 4','回合结束 · 将手牌弃至 4 张'));render(g)}log(g,message(`${label(p)} ended the turn.`,`${label(p,true)}结束了回合。`));render(g);if(checkWin(g))break;await pace(g,.45)}if(g.round===6&&!g.over)checkWin(g,true);if(g.over)break}g.current=-1;g.phase='complete';g.busy=false;render(g);return g.result}catch(e){if(e===ABORT)return null;console.error(e);if(game===g){g.busy=false;g.over=true;g.phase='complete';g.result={title:message('Battle interrupted','对局中断'),reason:message('Unexpected error','意外错误'),score:message('Start a new battle to continue.','开始新对局以继续。')};render(g)}throw e}}
+function startGame(id){abortGame();closeInfo();game=makeGame(id);window.GameMusic?.setScene('battle');render(game);window.scrollTo({top:0,behavior:'instant'});const started=game;loop(started).catch(()=>{
+  if(game!==started)return;
+  window.GameMusic?.setScene('result');
+  toast(message('An unexpected error interrupted this match.','对局因意外错误中断。'));
+})}
+function abortGame(){if(!game)return;const g=game;g.cancelled=true;window.BattleAudio?.stop();g.pending?.(null);g.pending=null;g.choice=null;g.endResolve?.();g.endResolve=null;$('choiceOverlay').classList.add('hidden');game=null}
+syncLanguage();
+showHome();
+</script>
+</body></html>

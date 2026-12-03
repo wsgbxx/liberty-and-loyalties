@@ -1,0 +1,84 @@
+Liberty & Loyalties — winter-table audio
+
+Sound effects:
+Approved clips from the local sound audition. Foley recordings by Kenney
+(Kenney Vleugels) are licensed CC0 1.0. The mixes layer original synthesized
+water, electricity, percussion, acoustic resonance and room effects.
+https://kenney.nl/assets/rpg-audio
+https://kenney.nl/assets/casino-audio
+https://creativecommons.org/publicdomain/zero/1.0/
+Original recording filename mappings are in ../battle-audio/SOURCES.txt.
+
+English voices:
+The selection MP3s are the approved takes. The same approved skill lines
+are used in the corresponding -mix.ogg files.
+
+washington
+  Selection: "I stand ready."
+  Skill: "I fight for honor and glory."
+  Kurt · Soldier Voice Acting · CC BY 3.0
+  https://opengameart.org/content/soldier-voice-acting
+
+franklin
+  Selection: "They equally surprised and pleased me."
+  Skill: "For drawing lightning from the clouds."
+  Gary Gilberd · 富兰克林自传第 18 章 · LibriVox / 美国公有领域
+  https://archive.org/details/franklin_autobio_gg_librivox
+
+jefferson
+  Selection: "Life, liberty, and the pursuit of happiness."
+  Skill: "We hold these truths to be self-evident, that all men are created equal."
+  Jim Cadwell · LibriVox · 美国公有领域
+  https://librivox.org/declaration-of-independence-by-the-united-states-of-america/
+
+hamilton
+  Selection: "I am for you."
+  Skill: "Turn and draw!"
+  Joshua B. Christensen · 提伯尔特 · LibriVox / 美国公有领域
+  https://librivox.org/romeo-and-juliet-version-2-by-william-shakespeare/
+
+paine
+  Selection: "Time makes more converts than reason."
+  Skill: "The cause of America is in a great measure the cause of all mankind."
+  Mark Leder · 《常识》 · LibriVox / 美国公有领域
+  https://librivox.org/common-sense-version-4-by-thomas-paine/
+
+henry
+  Selection: "Why stand we idle here?"
+  Skill: "…as for me, give me liberty or give me death!"
+  Ed V. Goodin · Internet Archive 78 转唱片存档
+  https://archive.org/details/78_give-me-liberty-or-give-me-death_ed-v-goodin-patrick-henry_gbia0284034b
+
+revere
+  Selection: "Shh… listen."
+  Skill: "He's here!"
+  VoiceBosch · The Alerted NPC (Male) · CC BY-SA 4.0
+  https://voicebosch.itch.io/the-alerted-npc-male-audio-pack
+
+lafayette
+  Selection: "At your service."
+  Skill: "Leave it to me."
+  Alba MacKenna · Casual Voice Lines · CC BY 4.0
+  https://opengameart.org/content/voice-pack%E2%94%82casual-voice-lines
+
+george
+  Selection: "State your business."
+  Skill: "Move along."
+  VoiceBosch · NPC Guards (Warning Phrases) · CC BY-SA 4.0
+  https://voicebosch.itch.io/npc-guards-warning-phrases-audio-pack
+
+arnold
+  Selection: "I’d recognize that face anywhere."
+  Skill: "Show me your papers."
+  VoiceBosch · NPC Arnold (Encounter Phrases) · CC BY-SA 4.0
+  https://voicebosch.itch.io/npc-arnold-encounter-phrases-audio-pack
+  VoiceBosch · NPC Guards (Warning Phrases) · CC BY-SA 4.0
+  https://voicebosch.itch.io/npc-guards-warning-phrases-audio-pack
+
+louis
+  Selection: "Let us go."
+  Skill: "Frenchmen, I die innocent."
+  Peter Dann · LibriVox ·《法国大革命史》第三卷第二部第八章 · 美国公有领域
+  https://librivox.org/the-french-revolution-a-history-vol3-t-carlyle/
+  Thomas Carlyle · Project Gutenberg 原文
+  https://www.gutenberg.org/ebooks/1301

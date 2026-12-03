@@ -1,0 +1,21 @@
+Field recordings by Kenney (Kenney Vleugels). CC0 1.0 Universal.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+https://kenney.nl/assets/rpg-audio
+https://opengameart.org/content/50-rpg-sound-effects
+river-creak.ogg <- OGG/creak2.ogg
+book-open.ogg <- OGG/bookOpen.ogg
+paper-turn.ogg <- OGG/bookFlip2.ogg
+metal-draw.ogg <- OGG/drawKnife2.ogg
+wood-hit.ogg <- OGG/chop.ogg
+saddle-step.ogg <- OGG/footstep03.ogg
+cloth.ogg <- OGG/cloth2.ogg
+latch.ogg <- OGG/metalLatch.ogg
+coins.ogg <- OGG/handleCoins.ogg
+metal-block.ogg <- OGG/metalPot2.ogg
+
+https://kenney.nl/assets/casino-audio
+https://opengameart.org/node/12742
+card-set.ogg <- Audio/card-place-2.ogg
+card-slide.ogg <- Audio/card-slide-3.ogg
+card-fan.ogg <- Audio/card-fan-1.ogg
